@@ -989,17 +989,23 @@
     }
 
     function renderQuickPrompts() {
-      const box = document.getElementById("quick-prompts");
-      const items = STARTERS[state.category] || [];
-      box.innerHTML = items
-        .map(
-          (q) => `<button type="button" onclick="sendWish(${JSON.stringify(q)})"
-            class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer cozy-soft">
-            ${q}
-          </button>`
-        )
-        .join("");
-    }
+  const box = document.getElementById("quick-prompts");
+  const items = STARTERS[state.category] || [];
+  box.innerHTML = items
+    .map(
+      (q) => `<button type="button" data-starter="${escapeHtml(q)}"
+        class="starter-btn px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer cozy-soft">
+        ${escapeHtml(q)}
+      </button>`
+    )
+    .join("");
+
+  box.querySelectorAll(".starter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sendWish(btn.dataset.starter || "");
+    });
+  });
+}
 
     function appendMessage(role, text, canPack = false) {
       const container = document.getElementById("chat-messages");
