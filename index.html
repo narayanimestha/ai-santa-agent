@@ -14,7 +14,7 @@
       --bg-page: #1b110c;
       --bg-card: #fff8ee;
       --bg-card-soft: #f5ead8;
-      --bg-header: rgba(34, 20, 14, 0.9);
+      --bg-header: rgba(34, 20, 14, 0.92);
       --bg-pill: #2d1a12;
       --text-main: #2a1810;
       --text-muted: #684c3d;
@@ -29,7 +29,7 @@
       --bg-page: #f6efe4;
       --bg-card: #ffffff;
       --bg-card-soft: #fbf6ee;
-      --bg-header: rgba(255, 250, 242, 0.94);
+      --bg-header: rgba(255, 250, 242, 0.95);
       --bg-pill: #efe3d0;
       --text-main: #23150e;
       --text-muted: #644b3c;
@@ -96,7 +96,6 @@
 </head>
 <body class="min-h-screen flex flex-col relative overflow-x-hidden">
 
-  <!-- Optional Snow Overlay -->
   <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-20 hidden"></canvas>
 
   <!-- Top Navigation Header -->
@@ -112,7 +111,6 @@
         </div>
       </div>
 
-      <!-- Page Tabs -->
       <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap" aria-label="Pages">
         <button id="tab-chat" onclick="switchPage('chat')"
           class="page-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
@@ -129,7 +127,6 @@
         </button>
       </nav>
 
-      <!-- Utility Controls: Theme, Snow, Voice -->
       <div class="flex items-center gap-2">
         <button id="theme-toggle" onclick="toggleTheme()"
           class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer border"
@@ -150,13 +147,12 @@
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 relative z-10">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 relative z-10">
 
     <!-- ==================== PAGE 1: FIRESIDE CHAT ==================== -->
     <section id="page-chat" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- Left: Cozy Wooden Cabin Room with Santa on Sofa, Christmas Tree, Snow & Reindeers -->
+      <!-- Left: Detailed Cozy Wooden Cabin Room with Cookies & Milk, Full Beard, Detailed Reindeers -->
       <div class="lg:col-span-5 cozy-card rounded-3xl p-4 sm:p-5 shadow-xl">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -168,107 +164,184 @@
           </span>
         </div>
 
-        <!-- Cabin Illustration SVG -->
         <div class="rounded-2xl overflow-hidden border shadow-inner" style="border-color: var(--border-soft);">
-          <svg viewBox="0 0 520 340" class="w-full h-auto block" role="img" aria-label="Santa sitting on a sofa in a cozy wooden cabin with a Christmas tree and snow and reindeers outside the window">
-            <!-- Wooden Wall -->
-            <rect x="0" y="0" width="520" height="275" fill="#5e3722"/>
-            <line x1="0" y1="55" x2="520" y2="55" stroke="#472817" stroke-width="2"/>
-            <line x1="0" y1="110" x2="520" y2="110" stroke="#472817" stroke-width="2"/>
-            <line x1="0" y1="165" x2="520" y2="165" stroke="#472817" stroke-width="2"/>
-            <line x1="0" y1="220" x2="520" y2="220" stroke="#472817" stroke-width="2"/>
-
-            <!-- Wooden Floor -->
-            <rect x="0" y="275" width="520" height="65" fill="#3c2113"/>
-            <line x1="0" y1="302" x2="520" y2="302" stroke="#28150c" stroke-width="2"/>
-
-            <!-- Snowy Window with Reindeers Outside -->
-            <rect x="34" y="34" width="168" height="132" rx="10" fill="#172842" stroke="#8b5a36" stroke-width="7"/>
-            <line x1="118" y1="34" x2="118" y2="166" stroke="#8b5a36" stroke-width="5"/>
-            <line x1="34" y1="100" x2="202" y2="100" stroke="#8b5a36" stroke-width="5"/>
-            <!-- Moon & Snow outside window -->
-            <circle cx="174" cy="58" r="10" fill="#fff2c6"/>
-            <path d="M38 138 Q85 128 118 138 T198 136 L198 162 L38 162 Z" fill="#e9f2fb"/>
-            <!-- Reindeer 1 outside window -->
-            <ellipse cx="78" cy="133" rx="11" ry="6" fill="#7c4d2b"/>
-            <circle cx="89" cy="127" r="4.5" fill="#7c4d2b"/>
-            <line x1="72" y1="138" x2="72" y2="145" stroke="#59351c" stroke-width="2"/>
-            <line x1="83" y1="138" x2="83" y2="145" stroke="#59351c" stroke-width="2"/>
-            <path d="M88 123 L85 117 M90 123 L93 117" stroke="#d8b48a" stroke-width="1.6"/>
-            <!-- Reindeer 2 outside window -->
-            <ellipse cx="145" cy="135" rx="10" ry="5.5" fill="#6d4224"/>
-            <circle cx="155" cy="130" r="4" fill="#6d4224"/>
-            <line x1="140" y1="140" x2="140" y2="146" stroke="#4d2d17" stroke-width="2"/>
-            <line x1="150" y1="140" x2="150" y2="146" stroke="#4d2d17" stroke-width="2"/>
-            <circle cx="159" cy="130" r="1.6" fill="#e63946"/>
-            <!-- Snowflakes outside window -->
-            <circle cx="58" cy="64" r="2" fill="#ffffff"/>
-            <circle cx="96" cy="78" r="1.8" fill="#ffffff"/>
-            <circle cx="142" cy="66" r="2" fill="#ffffff"/>
-            <circle cx="164" cy="90" r="1.7" fill="#ffffff"/>
-
-            <!-- Cozy Fireplace on Left -->
-            <rect x="34" y="185" width="120" height="90" rx="8" fill="#7c563e" stroke="#4d3222" stroke-width="3"/>
-            <rect x="52" y="212" width="84" height="63" rx="6" fill="#23130c"/>
-            <g class="flame-glow">
-              <path d="M74 270 Q70 245 84 232 Q88 248 94 236 Q112 248 106 270 Z" fill="#f59e0b"/>
-              <path d="M82 270 Q80 255 90 246 Q98 256 96 270 Z" fill="#fef08a"/>
+          <svg viewBox="0 0 540 340" class="w-full h-auto block" role="img" aria-label="Detailed wooden cabin living room with Santa with a full white beard sitting on a sofa, cookies and milk on a side table, fireplace with stockings, bookshelf, Christmas tree with gifts, and snow with detailed reindeers outside the window">
+            <!-- Wood Plank Wall -->
+            <rect x="0" y="0" width="540" height="274" fill="#5a3420"/>
+            <g stroke="#432515" stroke-width="1.8">
+              <line x1="0" y1="45" x2="540" y2="45"/>
+              <line x1="0" y1="90" x2="540" y2="90"/>
+              <line x1="0" y1="135" x2="540" y2="135"/>
+              <line x1="0" y1="180" x2="540" y2="180"/>
+              <line x1="0" y1="225" x2="540" y2="225"/>
             </g>
 
-            <!-- Christmas Tree on Right -->
-            <rect x="424" y="252" width="18" height="23" fill="#4e2e19"/>
-            <polygon points="433,54 385,124 481,124" fill="#1f5c3b"/>
-            <polygon points="433,96 374,174 492,174" fill="#256d46"/>
-            <polygon points="433,142 364,232 502,232" fill="#2b7d50"/>
-            <!-- Tree Star & Ornaments -->
-            <polygon points="433,34 437,46 450,46 440,54 444,66 433,59 422,66 426,54 416,46 429,46" fill="#facc15"/>
-            <circle cx="412" cy="112" r="5" fill="#ef4444"/>
-            <circle cx="454" cy="116" r="5" fill="#facc15"/>
-            <circle cx="398" cy="162" r="5" fill="#38bdf8"/>
-            <circle cx="456" cy="158" r="5" fill="#ef4444"/>
-            <circle cx="424" cy="196" r="5" fill="#facc15"/>
-            <circle cx="468" cy="208" r="5" fill="#fb7185"/>
+            <!-- Wood Plank Floor -->
+            <rect x="0" y="274" width="540" height="66" fill="#3a1f12"/>
+            <g stroke="#241209" stroke-width="2">
+              <line x1="0" y1="296" x2="540" y2="296"/>
+              <line x1="0" y1="318" x2="540" y2="318"/>
+            </g>
 
-            <!-- Round Cozy Rug -->
-            <ellipse cx="275" cy="306" rx="115" ry="22" fill="#9e2a2b" stroke="#f5cb5c" stroke-width="3" stroke-dasharray="8 6"/>
+            <!-- Bookshelf on Far Left -->
+            <rect x="12" y="20" width="26" height="122" rx="3" fill="#472818" stroke="#2c170d" stroke-width="2"/>
+            <line x1="12" y1="60" x2="38" y2="60" stroke="#2c170d" stroke-width="2"/>
+            <line x1="12" y1="100" x2="38" y2="100" stroke="#2c170d" stroke-width="2"/>
+            <rect x="16" y="38" width="6" height="20" fill="#c92a2a"/>
+            <rect x="23" y="41" width="6" height="17" fill="#2d6a4f"/>
+            <rect x="30" y="39" width="5" height="19" fill="#eab308"/>
+            <rect x="17" y="78" width="7" height="20" fill="#d97706"/>
+            <rect x="25" y="81" width="6" height="17" fill="#3b82f6"/>
+            <rect x="18" y="118" width="8" height="20" fill="#ec4899"/>
+            <rect x="27" y="121" width="7" height="17" fill="#10b981"/>
+
+            <!-- Snowy Window with Detailed Reindeers Outside -->
+            <rect x="48" y="20" width="176" height="132" rx="10" fill="#13233b" stroke="#8c5832" stroke-width="7"/>
+            <line x1="136" y1="20" x2="136" y2="152" stroke="#8c5832" stroke-width="5"/>
+            <line x1="48" y1="86" x2="224" y2="86" stroke="#8c5832" stroke-width="5"/>
+            <!-- Crescent Moon & Stars -->
+            <circle cx="192" cy="44" r="10" fill="#fff3c4"/>
+            <circle cx="196" cy="41" r="8.5" fill="#13233b"/>
+            <circle cx="72" cy="42" r="1.8" fill="#ffffff"/>
+            <circle cx="110" cy="60" r="1.5" fill="#ffffff"/>
+            <circle cx="158" cy="42" r="1.8" fill="#ffffff"/>
+            <circle cx="170" cy="72" r="1.5" fill="#ffffff"/>
+            <!-- Distant Pine Trees & Snowdrifts -->
+            <polygon points="72,126 60,106 84,106" fill="#1e4635"/>
+            <polygon points="164,128 151,104 177,104" fill="#1e4635"/>
+            <path d="M52 128 Q102 118 136 128 T220 126 L220 148 L52 148 Z" fill="#eaf3fc"/>
+
+            <!-- Detailed Reindeer 1 (Cabin Window) -->
+            <g transform="translate(82, 112)">
+              <line x1="8" y1="16" x2="5" y2="28" stroke="#523018" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="13" y1="16" x2="14" y2="28" stroke="#663c1e" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="23" y1="16" x2="21" y2="28" stroke="#523018" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="27" y1="16" x2="29" y2="28" stroke="#663c1e" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="3" cy="10" r="2.8" fill="#f5e6d3"/>
+              <ellipse cx="18" cy="12" rx="13" ry="6.5" fill="#7c4b27"/>
+              <path d="M27 9 L33 3 L38 5 L33 13 Z" fill="#7c4b27"/>
+              <ellipse cx="38" cy="6" rx="5.5" ry="3.8" fill="#8a542d"/>
+              <circle cx="37" cy="5" r="1.2" fill="#1a110b"/>
+              <path d="M33 2 L30 -5 M30 -1 L26 -3 M35 2 L37 -5 M37 -1 L41 -3" stroke="#e5c399" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- Detailed Reindeer 2 (Cabin Window with Red Nose) -->
+            <g transform="translate(150, 115)">
+              <line x1="8" y1="15" x2="5" y2="26" stroke="#4d2c15" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="13" y1="15" x2="13" y2="26" stroke="#5e361b" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="22" y1="15" x2="20" y2="26" stroke="#4d2c15" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="26" y1="15" x2="28" y2="26" stroke="#5e361b" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="3" cy="9" r="2.5" fill="#f5e6d3"/>
+              <ellipse cx="17" cy="11" rx="12" ry="6" fill="#6b3f20"/>
+              <path d="M25 8 L31 3 L35 5 L31 12 Z" fill="#6b3f20"/>
+              <ellipse cx="36" cy="6" rx="5" ry="3.5" fill="#784724"/>
+              <circle cx="35" cy="5" r="1.1" fill="#1a110b"/>
+              <circle cx="41" cy="6.2" r="1.8" fill="#ef4444"/>
+              <path d="M31 2 L28 -4 M28 -1 L25 -3 M33 2 L35 -4 M35 -1 L38 -3" stroke="#e5c399" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- Wall Clock Between Window and Tree -->
+            <circle cx="264" cy="68" r="22" fill="#fffaf0" stroke="#7c4b27" stroke-width="4"/>
+            <line x1="264" y1="68" x2="264" y2="55" stroke="#23150e" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="264" y1="68" x2="275" y2="68" stroke="#b6322b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="264" cy="68" r="2.5" fill="#23150e"/>
+
+            <!-- Cozy Fireplace & Hanging Stockings -->
+            <rect x="38" y="176" width="124" height="98" rx="8" fill="#7d563d" stroke="#492e1d" stroke-width="3"/>
+            <rect x="32" y="170" width="136" height="10" rx="4" fill="#633e27"/>
+            <path d="M68 180 L68 196 L61 200 Q59 203 62 205 L73 201 L73 180 Z" fill="#c92a2a"/>
+            <rect x="67" y="179" width="7" height="4" rx="1.5" fill="#fffaf2"/>
+            <path d="M98 180 L98 196 L91 200 Q89 203 92 205 L103 201 L103 180 Z" fill="#2b7a4b"/>
+            <rect x="97" y="179" width="7" height="4" rx="1.5" fill="#fffaf2"/>
+            <rect x="54" y="210" width="92" height="64" rx="6" fill="#21120b"/>
+            <rect x="68" y="262" width="64" height="7" rx="3" fill="#4a2815"/>
+            <g class="flame-glow">
+              <path d="M78 263 Q74 236 90 222 Q95 239 102 225 Q122 239 115 263 Z" fill="#f59e0b"/>
+              <path d="M87 263 Q85 246 97 236 Q107 247 104 263 Z" fill="#fef08a"/>
+            </g>
+
+            <!-- Christmas Tree on Right with Wrapped Gifts Beneath -->
+            <rect x="448" y="242" width="20" height="32" fill="#4a2a16"/>
+            <polygon points="458,36 406,112 510,112" fill="#1e5939"/>
+            <polygon points="458,82 394,166 522,166" fill="#256b45"/>
+            <polygon points="458,132 382,230 534,230" fill="#2b7c50"/>
+            <path d="M418 106 Q458 120 498 106" stroke="#facc15" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+            <path d="M404 160 Q458 176 512 160" stroke="#facc15" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+            <polygon points="458,16 463,29 477,29 466,37 470,50 458,42 446,50 450,37 439,29 453,29" fill="#facc15"/>
+            <circle cx="432" cy="102" r="5" fill="#ef4444"/>
+            <circle cx="480" cy="106" r="5" fill="#38bdf8"/>
+            <circle cx="418" cy="154" r="5" fill="#facc15"/>
+            <circle cx="488" cy="152" r="5" fill="#ef4444"/>
+            <circle cx="442" cy="196" r="5" fill="#fb7185"/>
+            <circle cx="486" cy="202" r="5" fill="#38bdf8"/>
+            <rect x="412" y="250" width="26" height="22" rx="3" fill="#ef4444"/>
+            <rect x="423" y="250" width="4" height="22" fill="#facc15"/>
+            <rect x="474" y="254" width="24" height="18" rx="3" fill="#3b82f6"/>
+            <rect x="484" y="254" width="4" height="18" fill="#fde047"/>
+
+            <!-- Cozy Rug -->
+            <ellipse cx="282" cy="306" rx="124" ry="20" fill="#9e2a2b" stroke="#f5cb5c" stroke-width="3" stroke-dasharray="8 6"/>
+
+            <!-- Side Table with Cookies & Milk Beside Sofa -->
+            <rect x="364" y="232" width="48" height="7" rx="3" fill="#7c4b27"/>
+            <line x1="373" y1="239" x2="370" y2="274" stroke="#523018" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="403" y1="239" x2="406" y2="274" stroke="#523018" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Plate & Cookies -->
+            <ellipse cx="379" cy="230" rx="12" ry="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <circle cx="376" cy="227" r="4.2" fill="#c68642"/>
+            <circle cx="383" cy="228" r="4" fill="#b87635"/>
+            <circle cx="375" cy="226" r="0.9" fill="#3b2110"/>
+            <circle cx="378" cy="228" r="0.9" fill="#3b2110"/>
+            <circle cx="383" cy="227" r="0.9" fill="#3b2110"/>
+            <!-- Glass of Milk -->
+            <rect x="394" y="216" width="10" height="15" rx="2" fill="#e0f2fe" stroke="#94a3b8" stroke-width="1.2"/>
+            <rect x="395" y="219" width="8" height="11" rx="1" fill="#ffffff"/>
 
             <!-- Plush Sofa -->
-            <rect x="172" y="182" width="186" height="86" rx="18" fill="#8f2424"/>
-            <rect x="160" y="206" width="24" height="64" rx="10" fill="#a82d2d"/>
-            <rect x="346" y="206" width="24" height="64" rx="10" fill="#a82d2d"/>
-            <rect x="184" y="222" width="162" height="46" rx="10" fill="#b83232"/>
+            <rect x="176" y="176" width="182" height="86" rx="18" fill="#8b2222"/>
+            <rect x="162" y="200" width="26" height="64" rx="10" fill="#a62b2b"/>
+            <rect x="342" y="200" width="26" height="64" rx="10" fill="#a62b2b"/>
+            <rect x="188" y="216" width="156" height="46" rx="10" fill="#b83232"/>
 
-            <!-- Santa Sitting on Sofa -->
+            <!-- Santa Sitting on Sofa with Full Fluffy Beard & Mustache -->
             <g id="santa-avatar-group">
-              <!-- Boots -->
-              <rect x="232" y="256" width="22" height="16" rx="6" fill="#261812"/>
-              <rect x="276" y="256" width="22" height="16" rx="6" fill="#261812"/>
-              <!-- Red Coat Body -->
-              <rect x="226" y="182" width="78" height="74" rx="24" fill="#c92a2a"/>
-              <!-- White Fur Trim & Belt -->
-              <rect x="226" y="212" width="78" height="10" fill="#231916"/>
-              <rect x="256" y="210" width="18" height="14" rx="3" fill="#f5c542"/>
-              <!-- Head & Beard -->
+              <rect x="236" y="252" width="24" height="15" rx="6" fill="#241610"/>
+              <rect x="286" y="252" width="24" height="15" rx="6" fill="#241610"/>
+              <rect x="230" y="176" width="84" height="76" rx="24" fill="#c92a2a"/>
+              <line x1="272" y1="178" x2="272" y2="206" stroke="#fffaf2" stroke-width="5"/>
+              <rect x="230" y="206" width="84" height="10" fill="#231916"/>
+              <rect x="262" y="204" width="20" height="14" rx="3" fill="#f5c542"/>
+
               <g id="santa-head-bob">
-                <circle cx="265" cy="156" r="22" fill="#fbd3b4"/>
-                <path d="M243 162 Q265 198 287 162 Q280 184 265 186 Q250 184 243 162 Z" fill="#fffaf2"/>
-                <circle cx="257" cy="153" r="2.4" fill="#1e1410"/>
-                <circle cx="273" cy="153" r="2.4" fill="#1e1410"/>
-                <circle cx="265" cy="159" r="3" fill="#e06c6c"/>
+                <circle cx="272" cy="148" r="22" fill="#fbd3b4"/>
+                <!-- Full Fluffy White Beard -->
+                <path d="M247 146 C238 160, 243 190, 272 195 C301 190, 306 160, 297 146 C292 160, 282 164, 272 164 C262 164, 252 160, 247 146 Z" fill="#fffaf2"/>
+                <circle cx="255" cy="173" r="8.5" fill="#fffaf2"/>
+                <circle cx="272" cy="181" r="10" fill="#fffaf2"/>
+                <circle cx="289" cy="173" r="8.5" fill="#fffaf2"/>
+                <!-- Fluffy Mustache -->
+                <path d="M272 155 C265 152, 256 155, 254 162 C261 162, 268 160, 272 157 C276 160, 283 162, 290 162 C288 155, 279 152, 272 155 Z" fill="#ffffff"/>
+                <!-- Eyes, Rosy Cheeks & Nose -->
+                <circle cx="263" cy="142" r="2.4" fill="#1e1410"/>
+                <circle cx="281" cy="142" r="2.4" fill="#1e1410"/>
+                <circle cx="258" cy="149" r="3.5" fill="#f4a29e" opacity="0.72"/>
+                <circle cx="286" cy="149" r="3.5" fill="#f4a29e" opacity="0.72"/>
+                <circle cx="272" cy="148" r="3.2" fill="#e06c6c"/>
                 <!-- Santa Hat -->
-                <path d="M242 146 Q265 112 292 138 L298 148 L242 148 Z" fill="#c92a2a"/>
-                <rect x="240" y="142" width="52" height="9" rx="4.5" fill="#fffaf2"/>
-                <circle cx="299" cy="144" r="7" fill="#fffaf2"/>
+                <path d="M248 136 Q272 100 300 128 L306 139 L248 139 Z" fill="#c92a2a"/>
+                <rect x="246" y="132" width="56" height="9.5" rx="4.7" fill="#fffaf2"/>
+                <circle cx="307" cy="134" r="7.5" fill="#fffaf2"/>
               </g>
+
               <!-- Mug of Cocoa -->
-              <rect x="294" y="196" width="16" height="14" rx="3" fill="#fff8ee"/>
-              <path d="M299 192 Q297 187 300 183 M305 192 Q303 187 306 183" stroke="#fff8ee" stroke-width="1.6" fill="none"/>
+              <rect x="302" y="190" width="17" height="15" rx="3.5" fill="#fff8ee"/>
+              <path d="M308 185 Q306 180 309 176 M314 185 Q312 180 315 176" stroke="#fff8ee" stroke-width="1.6" fill="none"/>
             </g>
           </svg>
         </div>
 
         <div class="mt-3 flex items-center justify-between text-xs opacity-80">
-          <span>🔥 Warm hearth &amp; snowy window</span>
+          <span>🍪 Cookies, milk &amp; crackling hearth</span>
           <button onclick="switchPage('gifts')" class="font-bold underline cursor-pointer" style="color: var(--accent-red);">
             Open Sleigh &amp; Gifts →
           </button>
@@ -276,7 +349,7 @@
       </div>
 
       <!-- Right: Conversational AI Santa Chat -->
-      <div class="lg:col-span-7 cozy-card rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col h-[600px]">
+      <div class="lg:col-span-7 cozy-card rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col h-[590px]">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-soft);">
           <div>
             <h2 class="font-display text-xl font-bold">Chat with AI Santa</h2>
@@ -287,7 +360,6 @@
           </button>
         </div>
 
-        <!-- Category Pills -->
         <div class="flex gap-2 overflow-x-auto py-3">
           <button data-cat="Gift & Budget Planner" onclick="selectCategory(this)"
             class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">
@@ -307,13 +379,9 @@
           </button>
         </div>
 
-        <!-- Messages -->
         <div id="chat-messages" class="flex-1 overflow-y-auto space-y-4 pr-1 py-2"></div>
-
-        <!-- Quick Prompts -->
         <div id="quick-prompts" class="flex gap-2 overflow-x-auto pb-2"></div>
 
-        <!-- Input Form -->
         <form id="chat-form" class="pt-2 border-t flex items-center gap-2" style="border-color: var(--border-soft);">
           <button type="button" id="mic-btn" onclick="startVoiceInput()" title="Speak your wish"
             class="w-11 h-11 rounded-2xl flex items-center justify-center text-lg shrink-0 cursor-pointer cozy-soft">
@@ -334,7 +402,7 @@
     <!-- ==================== PAGE 2: SLEIGH & GIFTS ==================== -->
     <section id="page-gifts" class="hidden space-y-6">
 
-      <!-- Panoramic Sleigh with Reindeers & Gifts Scene -->
+      <!-- Compact, Rich Sleigh with Detailed Reindeers & Gifts Scene -->
       <div class="cozy-card rounded-3xl p-4 sm:p-5 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
@@ -347,65 +415,81 @@
         </div>
 
         <div class="rounded-2xl overflow-hidden border" style="border-color: var(--border-soft);">
-          <svg viewBox="0 0 900 240" class="w-full h-auto block" role="img" aria-label="Santa riding on a wooden and gold sleigh pulled by reindeers and loaded with colorful wrapped gifts">
+          <svg viewBox="0 0 900 185" class="w-full h-auto block" role="img" aria-label="Santa with a full white beard riding on a wooden and gold sleigh pulled by detailed reindeers and loaded with colorful wrapped gifts under a starry sky">
             <defs>
               <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#0d1b2a"/>
                 <stop offset="100%" stop-color="#1b263b"/>
               </linearGradient>
             </defs>
-            <rect x="0" y="0" width="900" height="240" fill="url(#nightSky)"/>
-            <!-- Stars -->
-            <circle cx="80" cy="40" r="2" fill="#fff8d6"/>
-            <circle cx="210" cy="28" r="1.5" fill="#fff8d6"/>
-            <circle cx="360" cy="52" r="2.2" fill="#fff8d6"/>
-            <circle cx="540" cy="34" r="1.8" fill="#fff8d6"/>
-            <circle cx="720" cy="48" r="2" fill="#fff8d6"/>
-            <circle cx="835" cy="30" r="1.6" fill="#fff8d6"/>
-            <!-- Snow Ground -->
-            <path d="M0 198 Q220 182 450 198 T900 192 L900 240 L0 240 Z" fill="#dce9f7"/>
+            <rect x="0" y="0" width="900" height="185" fill="url(#nightSky)"/>
+            <!-- Stars & Crescent Moon -->
+            <circle cx="80" cy="28" r="2.2" fill="#fff8d6"/>
+            <circle cx="195" cy="20" r="1.8" fill="#fff8d6"/>
+            <circle cx="340" cy="34" r="2.4" fill="#fff8d6"/>
+            <circle cx="480" cy="22" r="1.8" fill="#fff8d6"/>
+            <circle cx="620" cy="30" r="2.2" fill="#fff8d6"/>
+            <circle cx="770" cy="24" r="2" fill="#fff8d6"/>
+            <circle cx="855" cy="34" r="11" fill="#fff3c4"/>
+            <circle cx="860" cy="31" r="9.5" fill="#0d1b2a"/>
 
-            <!-- Reindeer 1 (Lead with Rudolph nose) -->
-            <g transform="translate(650, 96)">
-              <ellipse cx="42" cy="36" rx="22" ry="11" fill="#7c4d2b"/>
-              <circle cx="64" cy="26" r="8" fill="#7c4d2b"/>
-              <circle cx="72" cy="26" r="3.5" fill="#ff3b30"/>
-              <line x1="28" y1="45" x2="22" y2="62" stroke="#59351c" stroke-width="3"/>
-              <line x1="52" y1="45" x2="58" y2="62" stroke="#59351c" stroke-width="3"/>
-              <path d="M62 19 L56 8 M66 19 L72 8" stroke="#e6c39c" stroke-width="2.5"/>
+            <!-- Distant Pines & Snow Ground -->
+            <polygon points="90,152 72,124 108,124" fill="#173a2c"/>
+            <polygon points="435,154 416,122 454,122" fill="#173a2c"/>
+            <polygon points="790,152 770,120 810,120" fill="#173a2c"/>
+            <path d="M0 156 Q225 142 450 156 T900 150 L900 185 L0 185 Z" fill="#dce9f7"/>
+
+            <!-- Detailed Reindeer 1 (Lead with Red Nose) -->
+            <g transform="translate(650, 72)">
+              <line x1="20" y1="42" x2="12" y2="64" stroke="#59351c" stroke-width="3.2" stroke-linecap="round"/>
+              <line x1="30" y1="42" x2="34" y2="64" stroke="#6e4223" stroke-width="3.2" stroke-linecap="round"/>
+              <line x1="50" y1="42" x2="44" y2="64" stroke="#59351c" stroke-width="3.2" stroke-linecap="round"/>
+              <line x1="58" y1="42" x2="64" y2="64" stroke="#6e4223" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="6" cy="29" r="4.5" fill="#f5e6d3"/>
+              <ellipse cx="38" cy="32" rx="25" ry="12" fill="#7c4d2b"/>
+              <path d="M56 26 L68 14 L76 18 L68 34 Z" fill="#7c4d2b"/>
+              <ellipse cx="76" cy="18" rx="10" ry="7" fill="#8d5832"/>
+              <circle cx="74" cy="16" r="2.2" fill="#160e09"/>
+              <circle cx="86" cy="18.5" r="3.6" fill="#ff3b30"/>
+              <path d="M68 12 L62 0 M62 6 L55 3 M72 12 L77 0 M77 6 L84 3" stroke="#e6c39c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
             </g>
 
-            <!-- Reindeer 2 -->
-            <g transform="translate(500, 106)">
-              <ellipse cx="42" cy="36" rx="22" ry="11" fill="#6b4022"/>
-              <circle cx="64" cy="26" r="8" fill="#6b4022"/>
-              <line x1="28" y1="45" x2="22" y2="62" stroke="#4d2c16" stroke-width="3"/>
-              <line x1="52" y1="45" x2="58" y2="62" stroke="#4d2c16" stroke-width="3"/>
-              <path d="M62 19 L56 8 M66 19 L72 8" stroke="#e6c39c" stroke-width="2.5"/>
+            <!-- Detailed Reindeer 2 -->
+            <g transform="translate(495, 80)">
+              <line x1="20" y1="40" x2="12" y2="60" stroke="#4d2c16" stroke-width="3" stroke-linecap="round"/>
+              <line x1="29" y1="40" x2="33" y2="60" stroke="#61391d" stroke-width="3" stroke-linecap="round"/>
+              <line x1="48" y1="40" x2="42" y2="60" stroke="#4d2c16" stroke-width="3" stroke-linecap="round"/>
+              <line x1="56" y1="40" x2="62" y2="60" stroke="#61391d" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="6" cy="28" r="4.2" fill="#f5e6d3"/>
+              <ellipse cx="36" cy="30" rx="23" ry="11" fill="#6b4022"/>
+              <path d="M53 24 L64 13 L71 17 L64 32 Z" fill="#6b4022"/>
+              <ellipse cx="71" cy="17" rx="9" ry="6.5" fill="#7b4b29"/>
+              <circle cx="69" cy="15" r="2" fill="#160e09"/>
+              <path d="M64 11 L58 0 M58 5 L52 2 M68 11 L73 0 M73 5 L79 2" stroke="#e6c39c" stroke-width="2.3" fill="none" stroke-linecap="round"/>
             </g>
 
             <!-- Reins -->
-            <line x1="345" y1="138" x2="715" y2="122" stroke="#f5cb5c" stroke-width="2" stroke-dasharray="6 4"/>
+            <line x1="348" y1="106" x2="718" y2="90" stroke="#f5cb5c" stroke-width="2" stroke-dasharray="6 4"/>
 
-            <!-- Sleigh Piled with Gifts -->
-            <g transform="translate(150, 92)">
-              <!-- Gifts in Sleigh -->
-              <rect x="34" y="18" width="38" height="32" rx="4" fill="#ef4444"/>
-              <rect x="51" y="18" width="5" height="32" fill="#facc15"/>
-              <rect x="76" y="10" width="44" height="40" rx="4" fill="#3b82f6"/>
-              <rect x="96" y="10" width="5" height="40" fill="#fde047"/>
-              <rect x="124" y="22" width="34" height="28" rx="4" fill="#10b981"/>
+            <!-- Sleigh Piled with Gifts & Full-Beard Santa -->
+            <g transform="translate(150, 56)">
+              <rect x="34" y="22" width="38" height="32" rx="4" fill="#ef4444"/>
+              <rect x="51" y="22" width="5" height="32" fill="#facc15"/>
+              <rect x="76" y="14" width="44" height="40" rx="4" fill="#3b82f6"/>
+              <rect x="96" y="14" width="5" height="40" fill="#fde047"/>
+              <rect x="124" y="26" width="34" height="28" rx="4" fill="#10b981"/>
               <!-- Santa in Sleigh -->
-              <circle cx="176" cy="24" r="13" fill="#fbd3b4"/>
-              <path d="M164 29 Q176 50 188 29 Z" fill="#fffaf2"/>
-              <path d="M162 17 Q177 -2 194 15 L162 17 Z" fill="#c92a2a"/>
-              <circle cx="195" cy="15" r="4.5" fill="#fffaf2"/>
-              <rect x="160" y="37" width="36" height="24" rx="8" fill="#c92a2a"/>
+              <circle cx="176" cy="26" r="13.5" fill="#fbd3b4"/>
+              <path d="M161 25 C156 35, 160 49, 176 51 C192 49, 196 35, 191 25 C187 33, 181 35, 176 35 C171 35, 165 33, 161 25 Z" fill="#fffaf2"/>
+              <circle cx="176" cy="43" r="6" fill="#fffaf2"/>
+              <path d="M162 18 Q177 -1 194 16 L162 18 Z" fill="#c92a2a"/>
+              <circle cx="195" cy="16" r="4.8" fill="#fffaf2"/>
+              <rect x="160" y="42" width="36" height="22" rx="8" fill="#c92a2a"/>
               <!-- Sleigh Body & Runner -->
-              <path d="M15 48 L205 48 L190 78 L30 78 Z" fill="#9e2a2b" stroke="#f5cb5c" stroke-width="3"/>
-              <path d="M10 86 L214 86 Q226 86 228 76" fill="none" stroke="#f5cb5c" stroke-width="4" stroke-linecap="round"/>
-              <line x1="55" y1="78" x2="55" y2="86" stroke="#f5cb5c" stroke-width="3"/>
-              <line x1="170" y1="78" x2="170" y2="86" stroke="#f5cb5c" stroke-width="3"/>
+              <path d="M15 52 L205 52 L190 82 L30 82 Z" fill="#9e2a2b" stroke="#f5cb5c" stroke-width="3"/>
+              <path d="M10 90 L214 90 Q226 90 228 80" fill="none" stroke="#f5cb5c" stroke-width="4" stroke-linecap="round"/>
+              <line x1="55" y1="82" x2="55" y2="90" stroke="#f5cb5c" stroke-width="3"/>
+              <line x1="170" y1="82" x2="170" y2="90" stroke="#f5cb5c" stroke-width="3"/>
             </g>
           </svg>
         </div>
@@ -414,7 +498,6 @@
       <!-- Gift Finder + Sleigh Manifest Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- AI Gift Finder -->
         <div class="lg:col-span-6 cozy-card rounded-3xl p-5 sm:p-6 shadow-xl">
           <p class="text-[11px] uppercase tracking-wider font-bold opacity-70">North Pole Elf Matchmaker</p>
           <h3 class="font-display text-xl font-bold mb-1">AI Gift Finder &amp; Custom Tag Maker</h3>
@@ -461,7 +544,6 @@
           <div id="gift-results" class="mt-4 space-y-3"></div>
         </div>
 
-        <!-- Sleigh Gift Bag -->
         <div class="lg:col-span-6 cozy-card rounded-3xl p-5 sm:p-6 shadow-xl">
           <div class="flex items-center justify-between mb-3">
             <div>
@@ -481,7 +563,7 @@
             <span id="ribbon-label" class="text-xs font-bold ml-auto" style="color: var(--accent-gold);">Crimson Velvet</span>
           </div>
 
-          <div id="sleigh-list" class="space-y-2.5 min-h-[220px]"></div>
+          <div id="sleigh-list" class="space-y-2.5 min-h-[190px]"></div>
 
           <button onclick="copyManifest()"
             class="mt-4 w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer cozy-soft">
@@ -493,84 +575,158 @@
     </section>
 
     <!-- ==================== PAGE 3: NORTH POLE GAMES ==================== -->
-    <section id="page-games" class="hidden space-y-6">
-      <div class="cozy-card rounded-3xl p-5 sm:p-6 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <p class="text-[11px] uppercase tracking-wider font-bold opacity-70">Play &amp; Unwind</p>
-            <h2 class="font-display text-xl font-bold">North Pole Games Lounge</h2>
+    <section id="page-games" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Left 8 Cols: Active Game Lounge -->
+        <div class="lg:col-span-8 cozy-card rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-bold opacity-70">Play &amp; Unwind</p>
+              <h2 class="font-display text-xl font-bold">North Pole Games Lounge</h2>
+            </div>
+
+            <!-- High-Visibility Points Pill -->
+            <div class="px-4 py-2 rounded-2xl font-display font-bold text-base sm:text-lg shadow flex items-center gap-2"
+              style="background: var(--accent-gold); color: #1b110c;">
+              ⭐ Points: <span id="total-points-display">0</span>
+            </div>
           </div>
 
-          <!-- Game Subsections -->
+          <!-- Game Subsections (4 Games Including AI Elf Duel) -->
           <div class="flex gap-2 flex-wrap">
             <button id="subgame-sleigh" onclick="switchSubgame('sleigh')"
-              class="subgame-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
+              class="subgame-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
               🛷 Sleigh Gift Catch
             </button>
             <button id="subgame-memory" onclick="switchSubgame('memory')"
-              class="subgame-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
+              class="subgame-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
               🎄 Cabin Memory
             </button>
             <button id="subgame-riddle" onclick="switchSubgame('riddle')"
-              class="subgame-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
+              class="subgame-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
               🧠 AI Santa Riddles
             </button>
+            <button id="subgame-elf" onclick="switchSubgame('elf')"
+              class="subgame-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
+              🧝 AI Elf Duel
+            </button>
+          </div>
+
+          <!-- Sub-game 1: Sleigh Gift Catch -->
+          <div id="panel-sleigh" class="subgame-panel space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-semibold">Move sleigh with <strong>Left / Right arrows</strong>, <strong>A / D</strong>, or mouse/touch. Catch gifts (+2), dodge icicles (-2)!</span>
+              <span class="px-3 py-1 rounded-xl text-sm font-extrabold text-white" style="background: var(--accent-red);">
+                Catch Score: <strong id="catch-score">0</strong>
+              </span>
+            </div>
+            <canvas id="catch-canvas" width="760" height="300" class="w-full rounded-2xl border block"
+              style="background: #132238; border-color: var(--border-soft);"></canvas>
+            <div class="flex gap-2 items-center justify-between flex-wrap">
+              <button onclick="startCatchGame()" class="px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
+                style="background: var(--accent-red);">
+                Start / Restart Catch
+              </button>
+              <button onclick="saveScoreToLeaderboard('Sleigh Catch', Number(document.getElementById('catch-score').textContent || 0))"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer cozy-soft">
+                🏆 Save Catch Score to Board
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-game 2: Cabin Memory Match -->
+          <div id="panel-memory" class="subgame-panel hidden space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-semibold">Match all 8 festive pairs (+3 pts per match)</span>
+              <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold cozy-soft">
+                Moves: <strong id="mem-moves">0</strong> • Matched: <strong id="mem-matched">0/8</strong>
+              </span>
+            </div>
+            <div id="memory-grid" class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto"></div>
+            <div class="text-center">
+              <button onclick="initMemoryGame()" class="px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
+                style="background: var(--accent-green);">
+                Shuffle New Deck
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-game 3: AI Santa Riddles -->
+          <div id="panel-riddle" class="subgame-panel hidden space-y-3.5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs opacity-80">Solve Santa's live AI riddle (+5 pts per right answer).</p>
+              <button onclick="loadRiddle()" class="px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
+                style="background: var(--accent-red);">
+                ✨ New Riddle
+              </button>
+            </div>
+            <div id="riddle-box" class="p-4 rounded-2xl cozy-soft text-sm leading-relaxed">
+              Click <strong>New Riddle</strong> to begin!
+            </div>
+            <form id="riddle-form" class="flex gap-2">
+              <input id="riddle-answer" type="text" placeholder="Type your guess..."
+                class="flex-1 px-4 py-2.5 rounded-xl text-sm border outline-none bg-transparent"
+                style="border-color: var(--border-soft);" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer"
+                style="background: var(--accent-green);">
+                Check Answer
+              </button>
+            </form>
+            <div id="riddle-verdict" class="text-sm font-semibold"></div>
+          </div>
+
+          <!-- Sub-game 4: Play with AI Elf (Word & Holiday Wit Duel) -->
+          <div id="panel-elf" class="subgame-panel hidden space-y-3.5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h3 class="font-display text-base font-bold">🧝 Play with Pip the AI Elf — Holiday Word &amp; Rhyme Duel</h3>
+                <p class="text-xs opacity-75">Name a winter/holiday item or write a festive rhyme—Pip answers with a matching twist and scores your turn!</p>
+              </div>
+              <span class="px-3 py-1 rounded-xl text-xs font-bold cozy-soft">
+                You <strong id="elf-user-pts">0</strong> — <strong id="elf-bot-pts">0</strong> Pip
+              </span>
+            </div>
+
+            <div id="elf-log" class="p-4 rounded-2xl cozy-soft space-y-2.5 max-h-56 overflow-y-auto text-sm">
+              <p><strong>🧝 Pip the Elf:</strong> Challenge me! Give me a holiday word (like <em>lantern</em>, <em>sleigh</em>, or <em>cocoa</em>) or a first line of a winter poem, and I'll reply with a clever match!</p>
+            </div>
+
+            <form id="elf-form" class="flex gap-2">
+              <input id="elf-input" type="text" required placeholder="Type a holiday word or rhyme line..."
+                class="flex-1 px-4 py-2.5 rounded-xl text-sm border outline-none bg-transparent"
+                style="border-color: var(--border-soft);" />
+              <button type="submit" id="elf-send-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer"
+                style="background: var(--accent-green);">
+                Play Turn →
+              </button>
+            </form>
           </div>
         </div>
 
-        <!-- Sub-game 1: Sleigh Gift Catch -->
-        <div id="panel-sleigh" class="subgame-panel space-y-3">
-          <div class="flex items-center justify-between text-xs font-semibold">
-            <span>Move sleigh with <strong>Left / Right arrows</strong>, <strong>A / D</strong>, or mouse/touch. Catch gifts, dodge icicles!</span>
-            <span>Score: <strong id="catch-score">0</strong></span>
-          </div>
-          <canvas id="catch-canvas" width="760" height="320" class="w-full rounded-2xl border block"
-            style="background: #132238; border-color: var(--border-soft);"></canvas>
-          <div class="flex gap-2">
-            <button onclick="startCatchGame()" class="px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
-              style="background: var(--accent-red);">
-              Start / Restart Catch
+        <!-- Right 4 Cols: North Pole Leaderboard -->
+        <div class="lg:col-span-4 cozy-card rounded-3xl p-4 sm:p-5 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-bold opacity-70">Hall of Fame</p>
+              <h3 class="font-display text-lg font-bold">🏆 North Pole Leaderboard</h3>
+            </div>
+            <button onclick="resetLeaderboard()" class="text-xs font-semibold px-2.5 py-1 rounded-lg cursor-pointer cozy-soft">
+              Reset
             </button>
           </div>
-        </div>
 
-        <!-- Sub-game 2: Cabin Memory Match -->
-        <div id="panel-memory" class="subgame-panel hidden space-y-4">
-          <div class="flex items-center justify-between text-xs font-semibold">
-            <span>Match all 8 festive cabin pairs</span>
-            <span>Moves: <strong id="mem-moves">0</strong> • Matched: <strong id="mem-matched">0/8</strong></span>
-          </div>
-          <div id="memory-grid" class="grid grid-cols-4 gap-3 max-w-md mx-auto"></div>
-          <div class="text-center">
-            <button onclick="initMemoryGame()" class="px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
-              style="background: var(--accent-green);">
-              Shuffle New Deck
-            </button>
-          </div>
-        </div>
-
-        <!-- Sub-game 3: AI Santa Riddles -->
-        <div id="panel-riddle" class="subgame-panel hidden space-y-4 max-w-xl">
-          <p class="text-xs opacity-80">Solve Santa's live AI riddle or test your holiday trivia.</p>
-          <div class="flex gap-2 flex-wrap">
-            <button onclick="loadRiddle()" class="px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
-              style="background: var(--accent-red);">
-              ✨ Give Me a Riddle
-            </button>
-          </div>
-          <div id="riddle-box" class="p-4 rounded-2xl cozy-soft text-sm leading-relaxed">
-            Click <strong>Give Me a Riddle</strong> to begin!
-          </div>
-          <form id="riddle-form" class="flex gap-2">
-            <input id="riddle-answer" type="text" placeholder="Type your guess..."
-              class="flex-1 px-4 py-2.5 rounded-xl text-sm border outline-none bg-transparent"
+          <form id="leaderboard-name-form" class="flex gap-2">
+            <input id="player-name-input" type="text" maxlength="18" placeholder="Your name (e.g., Narayani)"
+              class="flex-1 px-3 py-2 rounded-xl text-xs border outline-none bg-transparent"
               style="border-color: var(--border-soft);" />
-            <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer"
-              style="background: var(--accent-green);">
-              Check Answer
+            <button type="submit" class="px-3 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
+              style="background: var(--accent-red);">
+              Log Score
             </button>
           </form>
-          <div id="riddle-verdict" class="text-sm font-semibold"></div>
+
+          <div id="leaderboard-list" class="space-y-2"></div>
         </div>
       </div>
     </section>
@@ -586,8 +742,20 @@
       ribbon: "Crimson Velvet",
       snow: false,
       voice: false,
-      currentRiddle: ""
+      currentRiddle: "",
+      totalPoints: Number(localStorage.getItem("santa_total_points") || 0),
+      elfUserPts: 0,
+      elfBotPts: 0,
+      leaderboard: JSON.parse(localStorage.getItem("santa_leaderboard") || "[]")
     };
+
+    if (state.leaderboard.length === 0) {
+      state.leaderboard = [
+        { name: "Buddy Elf", game: "AI Elf Duel", points: 18 },
+        { name: "Rudolph", game: "Sleigh Catch", points: 14 },
+        { name: "Clara", game: "Cabin Memory", points: 12 }
+      ];
+    }
 
     const STARTERS = {
       "Gift & Budget Planner": [
@@ -607,6 +775,78 @@
         "Plan a simple weekend winter reset routine"
       ]
     };
+
+    // ---------- Points & Leaderboard ----------
+    function awardPoints(delta, gameLabel = "North Pole Games") {
+      state.totalPoints = Math.max(0, state.totalPoints + delta);
+      localStorage.setItem("santa_total_points", String(state.totalPoints));
+      const el = document.getElementById("total-points-display");
+      if (el) el.textContent = String(state.totalPoints);
+      if (delta > 0) {
+        const player = (document.getElementById("player-name-input")?.value || "Guest Player").trim() || "Guest Player";
+        upsertLeaderboard(player, gameLabel, state.totalPoints);
+      }
+    }
+
+    function upsertLeaderboard(name, game, points) {
+      const existingIdx = state.leaderboard.findIndex((r) => r.name.toLowerCase() === name.toLowerCase());
+      if (existingIdx >= 0) {
+        if (points > state.leaderboard[existingIdx].points) {
+          state.leaderboard[existingIdx].points = points;
+          state.leaderboard[existingIdx].game = game;
+        }
+      } else {
+        state.leaderboard.push({ name, game, points });
+      }
+      state.leaderboard.sort((a, b) => b.points - a.points);
+      state.leaderboard = state.leaderboard.slice(0, 6);
+      localStorage.setItem("santa_leaderboard", JSON.stringify(state.leaderboard));
+      renderLeaderboard();
+    }
+
+    function saveScoreToLeaderboard(game, customScore) {
+      const player = (document.getElementById("player-name-input")?.value || "Guest Player").trim() || "Guest Player";
+      const pts = Math.max(customScore, state.totalPoints);
+      upsertLeaderboard(player, game, pts);
+    }
+
+    function resetLeaderboard() {
+      state.leaderboard = [
+        { name: "Buddy Elf", game: "AI Elf Duel", points: 18 },
+        { name: "Rudolph", game: "Sleigh Catch", points: 14 },
+        { name: "Clara", game: "Cabin Memory", points: 12 }
+      ];
+      localStorage.setItem("santa_leaderboard", JSON.stringify(state.leaderboard));
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const box = document.getElementById("leaderboard-list");
+      if (!box) return;
+      const medals = ["🥇", "🥈", "🥉"];
+      box.innerHTML = state.leaderboard
+        .map(
+          (row, i) => `<div class="p-3 rounded-2xl cozy-soft flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="text-base font-bold">${medals[i] || `#${i + 1}`}</span>
+              <div>
+                <p class="text-xs sm:text-sm font-bold">${escapeHtml(row.name)}</p>
+                <p class="text-[11px] opacity-70">${escapeHtml(row.game)}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold" style="background: var(--accent-gold); color: #1b110c;">
+              ${row.points} pts
+            </span>
+          </div>`
+        )
+        .join("");
+    }
+
+    document.getElementById("leaderboard-name-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("player-name-input").value.trim() || "Guest Player";
+      upsertLeaderboard(name, "North Pole Games", state.totalPoints);
+    });
 
     // ---------- Theme Toggle (Light / Dark) ----------
     function applyTheme(theme) {
@@ -638,13 +878,15 @@
         tab.style.color = active ? "#fff8ee" : "var(--text-header)";
       });
       if (pageName === "games") {
+        document.getElementById("total-points-display").textContent = String(state.totalPoints);
+        renderLeaderboard();
         startCatchGame();
         initMemoryGame();
       }
     }
 
     function switchSubgame(name) {
-      ["sleigh", "memory", "riddle"].forEach((g) => {
+      ["sleigh", "memory", "riddle", "elf"].forEach((g) => {
         document.getElementById(`panel-${g}`).classList.toggle("hidden", g !== name);
         const btn = document.getElementById(`subgame-${g}`);
         const active = g === name;
@@ -800,7 +1042,7 @@
       document.getElementById("chat-messages").innerHTML = "";
       appendMessage(
         "assistant",
-        "Ho, ho, ho! Pull up a chair beside the fire. Tell me what you are wishing for, planning, or curious about today."
+        "Ho, ho, ho! Pull up a chair beside the fire—there are fresh cookies and milk right by the sofa. Tell me what you are wishing for, planning, or curious about today."
       );
     }
 
@@ -989,7 +1231,7 @@ Return strictly valid JSON (no markdown fences) as an array of 3 objects:
       let score = 0;
       document.getElementById("catch-score").textContent = "0";
 
-      const player = { x: canvas.width / 2 - 36, y: canvas.height - 34, w: 72, h: 20, speed: 8 };
+      const player = { x: canvas.width / 2 - 42, y: canvas.height - 36, w: 84, h: 22, speed: 9 };
       const keys = {};
       window.onkeydown = (e) => { keys[e.key.toLowerCase()] = true; };
       window.onkeyup = (e) => { keys[e.key.toLowerCase()] = false; };
@@ -1001,6 +1243,7 @@ Return strictly valid JSON (no markdown fences) as an array of 3 objects:
       };
 
       const drops = [];
+      const popups = [];
       let tick = 0;
 
       catchInterval = setInterval(() => {
@@ -1012,7 +1255,7 @@ Return strictly valid JSON (no markdown fences) as an array of 3 objects:
 
         if (tick % 24 === 0) {
           drops.push({
-            x: 20 + Math.random() * (canvas.width - 40),
+            x: 24 + Math.random() * (canvas.width - 48),
             y: -14,
             vy: 2.6 + Math.random() * 2,
             bad: Math.random() < 0.25
@@ -1021,35 +1264,56 @@ Return strictly valid JSON (no markdown fences) as an array of 3 objects:
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+        // Big High-Visibility On-Canvas Score Banner
+        ctx.fillStyle = "rgba(255, 248, 238, 0.14)";
+        ctx.fillRect(14, 12, 165, 36);
+        ctx.fillStyle = "#facc15";
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText(`⭐ SCORE: ${score}`, 24, 37);
+
         // Draw Sleigh
         ctx.fillStyle = "#c92a2a";
         ctx.fillRect(player.x, player.y, player.w, player.h);
         ctx.fillStyle = "#f5cb5c";
-        ctx.fillRect(player.x - 4, player.y + player.h, player.w + 8, 4);
+        ctx.fillRect(player.x - 5, player.y + player.h, player.w + 10, 4);
 
         for (let i = drops.length - 1; i >= 0; i--) {
           const d = drops[i];
           d.y += d.vy;
-          ctx.font = "22px sans-serif";
-          ctx.fillText(d.bad ? "🧊" : "🎁", d.x - 10, d.y);
+          ctx.font = "24px sans-serif";
+          ctx.fillText(d.bad ? "🧊" : "🎁", d.x - 12, d.y);
 
           const hit =
-            d.y + 10 >= player.y &&
-            d.y - 10 <= player.y + player.h &&
-            d.x >= player.x - 10 &&
-            d.x <= player.x + player.w + 10;
+            d.y + 12 >= player.y &&
+            d.y - 12 <= player.y + player.h &&
+            d.x >= player.x - 12 &&
+            d.x <= player.x + player.w + 12;
 
           if (hit) {
             if (d.bad) {
               score = Math.max(0, score - 2);
+              awardPoints(-2, "Sleigh Catch");
+              popups.push({ x: d.x, y: player.y - 8, label: "-2 🧊", color: "#fb7185", life: 32 });
             } else {
-              score += 1;
+              score += 2;
+              awardPoints(2, "Sleigh Catch");
+              popups.push({ x: d.x, y: player.y - 8, label: "+2 🎁", color: "#4ade80", life: 32 });
             }
             document.getElementById("catch-score").textContent = String(score);
             drops.splice(i, 1);
           } else if (d.y > canvas.height + 20) {
             drops.splice(i, 1);
           }
+        }
+
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const p = popups[i];
+          ctx.fillStyle = p.color;
+          ctx.font = "bold 18px sans-serif";
+          ctx.fillText(p.label, p.x - 14, p.y);
+          p.y -= 1;
+          p.life--;
+          if (p.life <= 0) popups.splice(i, 1);
         }
       }, 16);
     }
@@ -1060,7 +1324,7 @@ Return strictly valid JSON (no markdown fences) as an array of 3 objects:
     let moveCount = 0;
 
     function initMemoryGame() {
-      const icons = ["🎅", "🦌", "🎄", "🎁", "🕯️", "❄️", "🔔", "🍪"];
+      const icons = ["🎅", "🦌", "🎄", "🎁", "🕯️", "❄️", "🍪", "🥛"];
       const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
       flipped = [];
       matchedCount = 0;
@@ -1072,7 +1336,7 @@ Return strictly valid JSON (no markdown fences) as an array of 3 objects:
       grid.innerHTML = deck
         .map(
           (sym, idx) => `<button type="button" data-idx="${idx}" data-sym="${sym}" onclick="flipCard(this)"
-            class="mem-card h-16 rounded-2xl text-2xl font-bold flex items-center justify-center cursor-pointer cozy-soft">
+            class="mem-card h-14 rounded-2xl text-2xl font-bold flex items-center justify-center cursor-pointer cozy-soft">
             ✦
           </button>`
         )
@@ -1092,6 +1356,7 @@ Return strictly valid JSON (no markdown fences) as an array of 3 objects:
           a.dataset.matched = "true";
           b.dataset.matched = "true";
           matchedCount++;
+          awardPoints(3, "Cabin Memory");
           document.getElementById("mem-matched").textContent = `${matchedCount}/8`;
           flipped = [];
         } else {
@@ -1129,13 +1394,52 @@ Return strictly valid JSON (no markdown fences) as an array of 3 objects:
       verdict.textContent = "Checking your answer...";
       try {
         const res = await callSantaAPI({
-          prompt: `Riddle: ${state.currentRiddle}\nUser guess: ${guess}\nSay whether they are right or close in one encouraging sentence and share the answer.`,
+          prompt: `Riddle: ${state.currentRiddle}\nUser guess: ${guess}\nStart your reply with CORRECT: or CLOSE: or TRYAGAIN: followed by one warm, concise sentence with the answer.`,
           systemInstruction: "Be warm, encouraging, and concise."
         });
+        if (res.toUpperCase().startsWith("CORRECT:") || res.toUpperCase().startsWith("CLOSE:")) {
+          awardPoints(5, "AI Santa Riddles");
+        }
         verdict.textContent = res;
         document.getElementById("riddle-answer").value = "";
       } catch (err) {
         verdict.textContent = err.message;
+      }
+    });
+
+    // ---------- Subgame 4: Play with AI Elf (Pip) ----------
+    document.getElementById("elf-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inputEl = document.getElementById("elf-input");
+      const btn = document.getElementById("elf-send-btn");
+      const userMove = inputEl.value.trim();
+      if (!userMove) return;
+
+      const log = document.getElementById("elf-log");
+      log.innerHTML += `<p><strong>You:</strong> ${escapeHtml(userMove)}</p>`;
+      inputEl.value = "";
+      btn.disabled = true;
+
+      try {
+        const reply = await callSantaAPI({
+          prompt: `We are playing a friendly holiday word & rhyme duel. User said: "${userMove}".
+Respond as Pip the cheerful North Pole Elf with a clever, festive continuation or rhyme in 1-2 short sentences, and end with [SCORE: +4] if creative or [SCORE: +2] for a fun turn.`,
+          systemInstruction: "You are Pip, a playful, upbeat North Pole AI Elf."
+        });
+        const bonus = reply.includes("+4") ? 4 : 2;
+        state.elfUserPts += bonus;
+        state.elfBotPts += 2;
+        awardPoints(bonus, "AI Elf Duel");
+        document.getElementById("elf-user-pts").textContent = String(state.elfUserPts);
+        document.getElementById("elf-bot-pts").textContent = String(state.elfBotPts);
+
+        const cleanReply = reply.replace(/\[SCORE:\s*\+\d+\]/gi, "").trim();
+        log.innerHTML += `<p><strong>🧝 Pip (+${bonus} pts):</strong> ${escapeHtml(cleanReply)}</p>`;
+        log.scrollTop = log.scrollHeight;
+      } catch (err) {
+        log.innerHTML += `<p style="color: var(--accent-red);"><strong>🧝 Pip:</strong> ${escapeHtml(err.message)}</p>`;
+      } finally {
+        btn.disabled = false;
       }
     });
 
@@ -1154,6 +1458,7 @@ Return strictly valid JSON (no markdown fences) as an array of 3 objects:
     switchSubgame("sleigh");
     resetChat();
     renderSleigh();
+    renderLeaderboard();
   </script>
 </body>
 </html>
