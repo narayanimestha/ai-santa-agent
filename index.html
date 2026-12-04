@@ -155,11 +155,14 @@
     <!-- ==================== PAGE 1: FIRESIDE CHAT ==================== -->
     <section id="page-chat" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-     <!-- Left: Full-Bleed Cozy Wooden Cabin Room (Edge-to-Edge, No Borders) -->
-<div class="lg:col-span-5 cozy-card rounded-3xl overflow-hidden shadow-xl p-0 border-0 relative h-full min-h-[460px] flex flex-col">
-  <!-- Full-Bleed Cabin Artwork -->
-  <div class="absolute inset-0 z-0 w-full h-full m-0 p-0 border-0 rounded-none">
-    <svg viewBox="0 0 540 340" preserveAspectRatio="xMidYMid slice" class="w-full h-full block rounded-none border-0" role="img" aria-label="Detailed wooden cabin living room with Santa with a full white beard sitting on a sofa, cookies and milk on a side table, fireplace with stockings, bookshelf, Christmas tree with gifts, and snow with detailed reindeers outside the window">
+     <!-- Left: Full-Height Cabin Room with Christmas Tree & Zero Cropped Sides -->
+<div class="lg:col-span-5 cozy-card rounded-3xl overflow-hidden shadow-xl p-0 border-0 relative h-full min-h-[480px] flex flex-col bg-[#3a1f12]">
+  <!-- Cabin Artwork (shows full width including Christmas tree) -->
+  <div class="absolute inset-0 z-0 w-full h-full m-0 p-0 border-0 rounded-none flex flex-col">
+    <!-- Upper wall/ceiling extension so tall cards never show dark/black gaps -->
+    <div class="w-full h-14 bg-[#4a2918] shrink-0"></div>
+
+    <svg viewBox="0 0 540 340" preserveAspectRatio="xMidYMid meet" class="w-full flex-1 block rounded-none border-0" role="img" aria-label="Detailed wooden cabin living room with Santa with a full white beard sitting on a sofa, cookies and milk on a side table, fireplace with stockings, bookshelf, Christmas tree with gifts, and snow with detailed reindeers outside the window">
       <!-- Wood Plank Wall -->
       <rect x="0" y="0" width="540" height="274" fill="#5a3420"/>
       <g stroke="#432515" stroke-width="1.8">
@@ -301,6 +304,9 @@
       <!-- Oval Cabin Rug -->
       <ellipse cx="268" cy="306" rx="115" ry="20" fill="#7f1d1d" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 4"/>
     </svg>
+
+    <!-- Lower wooden floor extension so tall cards never show dark/black gaps -->
+    <div class="w-full h-16 bg-[#3a1f12] shrink-0"></div>
   </div>
 
   <!-- Top Overlay Header -->
@@ -322,6 +328,7 @@
     </button>
   </div>
 </div>
+
 
       <!-- Right: Conversational AI Santa Chat -->
       <div class="lg:col-span-7 cozy-card rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col h-[590px]">
