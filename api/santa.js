@@ -5,24 +5,27 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: "Server missing GEMINI_API_KEY" });
+    return res.status(500).json({ error: "Missing GEMINI_API_KEY on server" });
   }
 
   try {
-    const { prompt, systemInstruction, contents } = req.body || {};
-    const payloadContents = Array.isArray(contents) && contents.length
-      ? contents
-      : [{ role: "user", parts: [{ text: String(prompt || "") }] }];
+    const { prompt, systemInstruction, contents, model } = req.body || {};
+    const selectedModel = model || "gemini-4-hydrogen";
+
+    const payloadContents =
+      Array.isArray(contents) && contents.length > 0
+        ? contents
+        : [{ role: "user", parts: [{ text: String(prompt || "") }] }];
 
     const body = {
       contents: payloadContents,
       ...(systemInstruction
-        ? { systemInstruction: { parts: [{ text: systemInstruction }] } }
+        ? { systemInstruction: { parts: [{ text: String(systemInstruction) }] } }
         : {})
     };
 
-    const geminiRes = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+    const geminiResponse = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${selectedModel}:generateContent`,
       {
         method: "POST",
         headers: {
@@ -33,9 +36,9 @@ export default async function handler(req, res) {
       }
     );
 
-    const data = await geminiRes.json();
-    if (!geminiRes.ok) {
-      return res.status(geminiRes.status).json({
+    const data = await geminiResponse.json();
+    if (!geminiResponse.ok) {
+      return res.status(geminiResponse.status).json({
         error: data?.error?.message || "Gemini API request failed"
       });
     }
@@ -46,8 +49,8 @@ export default async function handler(req, res) {
         .join("")
         .trim() || "";
 
-    return res.status(200).json({ text });
+    return res.status(200).json({ text, model: selectedModel });
   } catch (err) {
-    return res.status(500).json({ error: err.message || "Serverless route error" });
+    return res.status(500).json({ error: err?.message || "Server error" });
   }
 }
