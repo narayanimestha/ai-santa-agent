@@ -9,9 +9,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { prompt, systemInstruction, contents, model } = req.body || {};
-    const selectedModel = model || "gemini-4-hydrogen";
-
+    const { prompt, systemInstruction, contents } = req.body || {};
     const payloadContents =
       Array.isArray(contents) && contents.length > 0
         ? contents
@@ -25,7 +23,7 @@ export default async function handler(req, res) {
     };
 
     const geminiResponse = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${selectedModel}:generateContent`,
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
         method: "POST",
         headers: {
@@ -49,7 +47,7 @@ export default async function handler(req, res) {
         .join("")
         .trim() || "";
 
-    return res.status(200).json({ text, model: selectedModel });
+    return res.status(200).json({ text });
   } catch (err) {
     return res.status(500).json({ error: err?.message || "Server error" });
   }
