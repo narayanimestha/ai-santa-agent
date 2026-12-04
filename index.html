@@ -733,6 +733,101 @@
   </main>
 
   <script>
+    let jingleCtx = null;
+let jingleTimer = null;
+let jinglePlaying = false;
+let jingleStep = 0;
+
+// Frequencies (Hz) for the "Jingle bells, jingle bells, jingle all the way..." hook
+const JINGLE_NOTES = [
+  { freq: 659.25, beats: 1 }, // E5 - Jin-
+  { freq: 659.25, beats: 1 }, // E5 - gle
+  { freq: 659.25, beats: 2 }, // E5 - bells,
+  { freq: 659.25, beats: 1 }, // E5 - jin-
+  { freq: 659.25, beats: 1 }, // E5 - gle
+  { freq: 659.25, beats: 2 }, // E5 - bells,
+  { freq: 659.25, beats: 1 }, // E5 - jin-
+  { freq: 783.99, beats: 1 }, // G5 - gle
+  { freq: 523.25, beats: 1.5 }, // C5 - all
+  { freq: 587.33, beats: 0.5 }, // D5 - the
+  { freq: 659.25, beats: 4 }, // E5 - way!
+  { freq: 0, beats: 1 },      // brief rest
+
+  { freq: 698.46, beats: 1 }, // F5 - Oh,
+  { freq: 698.46, beats: 1 }, // F5 - what
+  { freq: 698.46, beats: 1.5 }, // F5 - fun
+  { freq: 698.46, beats: 0.5 }, // F5 - it
+  { freq: 698.46, beats: 1 }, // F5 - is
+  { freq: 659.25, beats: 1 }, // E5 - to
+  { freq: 659.25, beats: 1 }, // E5 - ride
+  { freq: 659.25, beats: 0.5 }, // E5 - in
+  { freq: 659.25, beats: 0.5 }, // E5 - a
+  { freq: 659.25, beats: 1 }, // E5 - one-
+  { freq: 587.33, beats: 1 }, // D5 - horse
+  { freq: 587.33, beats: 1 }, // D5 - o-
+  { freq: 659.25, beats: 1 }, // E5 - pen
+  { freq: 587.33, beats: 2 }, // D5 - sleigh!
+  { freq: 783.99, beats: 2 }, // G5 - (hey!)
+  { freq: 0, beats: 1.5 }     // loop pause
+];
+
+const BEAT_MS = 310;
+
+function playTone(ctx, freq, durationSec) {
+  if (!freq) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = "triangle"; // warm bell/music-box feel
+  osc.frequency.setValueAtTime(freq, now);
+
+  // Soft attack and decay so notes don't click
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.08, durationSec * 0.92));
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(now);
+  osc.stop(now + durationSec);
+}
+
+function stepJingleBells() {
+  if (!jinglePlaying || !jingleCtx) return;
+
+  const note = JINGLE_NOTES[jingleStep % JINGLE_NOTES.length];
+  jingleStep += 1;
+
+  const durationMs = note.beats * BEAT_MS;
+  playTone(jingleCtx, note.freq, durationMs / 1000);
+
+  jingleTimer = setTimeout(stepJingleBells, durationMs);
+}
+
+function toggleJingleBells() {
+  const btn = document.getElementById("music-toggle");
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+
+  if (!jinglePlaying) {
+    if (!jingleCtx) {
+      jingleCtx = new AudioCtx();
+    }
+    if (jingleCtx.state === "suspended") {
+      jingleCtx.resume();
+    }
+    jinglePlaying = true;
+    if (btn) btn.textContent = "🎵 Music: On";
+    stepJingleBells();
+  } else {
+    jinglePlaying = false;
+    clearTimeout(jingleTimer);
+    jingleTimer = null;
+    if (btn) btn.textContent = "🎵 Music: Off";
+  }
+}
     // ---------- State ----------
     const state = {
       page: "chat",
